@@ -15,11 +15,13 @@
 
   async function call(path, opts, key) {
     let r;
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
     try {
-      r = await fetch(API + path, Object.assign({ cache: 'no-store' }, opts, {
+      r = await fetch(API + path, Object.assign({ cache: 'no-store', signal: stop.signal }, opts, {
         headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + (key || get()) }
       }));
     } catch (e) { throw fail('offline'); }
+    finally { clearTimeout(timer); }
     if (r.status === 401) throw fail('badkey');
     return r;
   }
