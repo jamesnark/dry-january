@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dry January</title>
+<meta name="description" content="A daily yes or no habit tracker for January.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dry January">
+<meta name="theme-color" content="#e9eff5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a28" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Dry January</h1>
+  <button id="sync" class="sync" type="button" aria-haspopup="dialog"></button>
+</header>
+<nav aria-label="Sections">
+  <button type="button" data-tab="today">Today</button>
+  <button type="button" data-tab="month">Month</button>
+  <button type="button" data-tab="goals">Goals</button>
+</nav>
+<main id="view"></main>
+
+<dialog id="settings" aria-labelledby="set-title">
+  <h2 id="set-title">Sync and backup</h2>
+  <div id="set-body"></div>
+  <input id="restore-file" type="file" accept="application/json,.json" hidden>
+  <p id="set-msg" role="status"></p>
+  <form method="dialog"><button class="btn">Done</button></form>
+</dialog>
+
+<div id="party" hidden>
+  <div class="party-card" role="alertdialog" aria-labelledby="party-title" aria-describedby="party-text">
+    <h2 id="party-title"></h2>
+    <p id="party-text"></p>
+    <button id="party-close" class="btn main" type="button">Nice</button>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
